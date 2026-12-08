@@ -150,7 +150,7 @@ const CONFIG = {
     topo: 'Pesadelo vencido.',
     vale1: _d('VkFMRSBGT1RPTkE='),
     vale2: _d('VkFMRSBCT1RPWA=='),
-    texto: 'Com a Anne, sua melhor amiga.',
+    texto: 'Com a Dra. Anne, sua melhor amiga.',   // o vale é do Cahue; a Anne é quem faz os procedimentos
     assinatura: 'Com amor, Cahue.',
   },
   pausa: { titulo: 'Pausado', continuar: 'Continuar' },
@@ -2413,7 +2413,7 @@ const Gift2Scene = {
     }
     screen(); ctx.drawImage(this.bg, 0, 0, w, h);
     // arte: Titi e Anne juntinhas
-    const a0 = E.out(prog(t, 0, 0.7)), S = Math.min(cw / 50, artH / 44), hy = artY + 12.5 * S;
+    const a0 = E.out(prog(t, 0, 0.7)), S = Math.min(cw / 50, artH / 44), hy = artY + (artH - 44 * S) * 0.6 + 12.5 * S;
     rays(w / 2, artY + artH * 0.45, Math.min(w, artH) * 0.7, 0.35 * a0, t, 'rgba(255,226,160,.7)');
     ctx.save(); ctx.globalAlpha = a0;
     drawAnne(w / 2 + 7.4 * S, hy - 0.4 * S + (1 - a0) * 20, S, { expr: 'smile', t, hand: 'cheek' });
@@ -2430,7 +2430,7 @@ const Gift2Scene = {
       ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6); const sc = 1 + (1 - E.out(a)) * 0.4; ctx.translate(w / 2, yy - fv * 0.35); ctx.scale(sc, sc);
       fancyTitleLines([txt], 0, fv * 0.35, fv); ctx.restore();
     }
-    const a3 = prog(t, 2.3, 2.9); if (a3 > 0) { ctx.save(); ctx.globalAlpha = a3; font(fs, 700, SERIF); ctx.fillStyle = '#3b2330'; ctx.fillText(P2.texto, w / 2, txY); ctx.restore(); }
+    const a3 = prog(t, 2.3, 2.9); if (a3 > 0) { ctx.save(); ctx.globalAlpha = a3; font(fs, 700, SERIF); const tw = ctx.measureText(P2.texto).width; if (tw > cw) font(Math.max(13, fs * cw / tw), 700, SERIF); ctx.fillStyle = '#3b2330'; ctx.fillText(P2.texto, w / 2, txY); ctx.restore(); }
     const a4 = prog(t, 2.9, 3.6); if (a4 > 0) { ctx.save(); ctx.globalAlpha = a4; font(fsg, 500, SERIF, true); ctx.fillStyle = '#5a3546'; ctx.fillText(P2.assinatura, w / 2, sgY); ctx.restore(); }
   },
 };
