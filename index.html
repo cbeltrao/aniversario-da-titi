@@ -49,6 +49,8 @@ body{position:fixed;inset:0;font-family:var(--sans);color:var(--plum)}
   font-size:22px;font-weight:800;letter-spacing:.08em;
   box-shadow:0 5px 0 var(--rasp2),0 10px 22px rgba(158,23,72,.28);transition:transform .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rasp2),0 4px 10px rgba(158,23,72,.25)}
+.big.sleep{height:54px;min-width:0;padding:0 24px;font-size:17px;letter-spacing:.01em;background:#3b2330;box-shadow:0 5px 0 #1f1219,0 10px 22px rgba(59,35,48,.3)}
+.big.sleep:active{box-shadow:0 1px 0 #1f1219}
 .ghost{display:block;margin:16px auto 0;height:46px;padding:0 22px;border-radius:23px;background:transparent;color:var(--plum);
   font-size:16px;font-weight:700;box-shadow:0 0 0 2px rgba(59,35,48,.28) inset}
 .stack{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 26px);display:flex;flex-direction:column;align-items:center}
@@ -73,7 +75,9 @@ noscript{position:absolute;inset:0;display:flex;align-items:center;justify-conte
     <button id="bPause" class="icon hide" aria-label="Pausar"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.6" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.6" fill="currentColor"/></svg></button>
     <button id="bSound" class="icon" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><g id="sOn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9.2q1.6 2.8 0 5.6"/><path d="M18.2 7q3 5 0 10"/></g><g id="sOff" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="hide"><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></g></svg></button>
     <button id="bSkip" class="hide">Pular</button>
-    <div id="titleBtns" class="stack hide"><button id="bPlay" class="big">JOGAR</button><button id="bRever" class="ghost hide">Rever meu presente</button></div>
+    <div id="titleBtns" class="stack hide"><button id="bPlay" class="big">JOGAR</button><button id="bRever" class="ghost hide">Rever meu presente</button><button id="bRever2" class="ghost hide" style="margin-top:10px">Rever o vale da Anne</button></div>
+    <div id="sleepBtns" class="stack hide" style="bottom:calc(var(--sb) + 52px)"><button id="bSleep" class="big sleep">Acho que você deveria dormir</button></div>
+    <div id="retryBtns" class="stack hide"><button id="bRetry" class="big">TENTAR DE NOVO</button></div>
     <div id="loseBtns" class="stack hide"><button id="bRevanche" class="big">QUERO REVANCHE</button></div>
     <button id="bAgain" class="hide">Jogar novamente</button>
     <div id="pauseOv" class="ov hide"><div class="card"><p id="pauseTxt">Pausado</p><button id="bCont" class="big">Continuar</button></div></div>
@@ -97,6 +101,7 @@ const CONFIG = {
     subtitulo: '(até a Titi chegar)',
     jogar: 'JOGAR',
     rever: 'Rever meu presente',
+    rever2: 'Rever o vale da Anne',
   },
   intro: {
     pular: 'Pular',
@@ -114,16 +119,39 @@ const CONFIG = {
     titi: 'Mããe!',
   },
   vitoria: {
+    ganhou: 'VOCÊ GANHOU!',
     pesQuentinhos: 'Pés quentinhos.',
     eOCabelo: 'Tá. E o cabelo?',
   },
   revelacao: {
-    maiara: _d('TWFpYXJhIENhcmV5IHF1ZSBzZSBwcmVwYXJlLg=='),
+    maiara: 'Maiara Carey que se prepare.',
     vale: _d('VkFMRSBEWVNPTg=='),
     produto: _d('VW0gRHlzb24gU3VwZXJzb25pYyBzw7Mgc2V1Lg=='),
     chegada: 'Chega sexta-feira.',
     assinatura: 'Com amor, Cahue.',
     jogarNovamente: 'Jogar novamente',
+  },
+  // Depois do presente: hora de dormir… e o pesadelo das rugas
+  sonho: {
+    dormir: 'Acho que você deveria dormir',
+    instrucao: 'Pesadelo! Passe o laser nas rugas mais rápido do que elas aparecem.',
+    rugas: 'Rugas', laser: 'Laser',
+    venceu: 'PELE DE BEBÊ!',
+    falasAnne: ['Protetor solar até dentro de casa!', 'Não franze a testa, pelo amor!', 'Isso aí é ruga de expressão, hein?', 'Reaplicou o filtro de 2 em 2 horas?',
+      'Luz do celular também mancha, viu?', 'Dormiu de lado? Ruga de travesseiro!', 'Colágeno cai todo ano depois dos 25!', 'Olha o bigode chinês chegando!',
+      'Pé de galinha à vista!', 'Retinol hoje à noite, combinado?', 'Fronha de seda, já falei!', 'Vitamina C de manhã, sempre!', 'FPS 50, no mínimo!',
+      'Não coça o olho!', 'Já bebeu água hoje?', 'Sorri menos, marca!'],
+    anneVenceu: 'Pele de porcelana!',
+    anneDerrota: 'Calma, foi só um sonho. Mais uma sessão?',
+    tentar: 'TENTAR DE NOVO',
+  },
+  // O segundo presente (cartão depois do pesadelo)
+  presente2: {
+    topo: 'Pesadelo vencido.',
+    vale1: _d('VkFMRSBGT1RPTkE='),
+    vale2: _d('VkFMRSBCT1RPWA=='),
+    texto: 'Com a Anne, sua melhor amiga.',
+    assinatura: 'Com amor, Cahue.',
   },
   pausa: { titulo: 'Pausado', continuar: 'Continuar' },
   girar: 'Vira o celular em pé, Titi.',
@@ -167,7 +195,9 @@ const Store = {
 /* ============================ tela / layout ============================ */
 const cv = $('cv');
 let ctx = cv.getContext('2d', { alpha: false });
+const mainCtx = ctx;
 function swapCtx(g) { ctx = g; }
+const shk = () => ctx === mainCtx && typeof Juice !== 'undefined' ? Juice : { sx: 0, sy: 0 };
 const L = { w: 360, h: 640, dpr: 1, st: 0, sb: 0, sl: 0, sr: 0, thumbTop: 500, area: null, race: null, landscape: false };
 const VIEW = { x: -6, y: -24, w: 312, h: 450 };   // recorte da casa inteira (mundo)
 const probe = document.createElement('div');
@@ -203,9 +233,9 @@ function queueLayout() { if (!layoutQueued) { layoutQueued = true; requestAnimat
 /* câmera: mundo -> tela */
 function cam(cx, cy, z) { return { cx, cy, z, sx: L.race.sx, sy: L.race.sy }; }
 function lerpCam(a, b, t) { return { cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), z: a.z * Math.pow(b.z / a.z, t), sx: lerp(a.sx, b.sx, t), sy: lerp(a.sy, b.sy, t) }; }
-function applyCam(c) { const k = L.dpr * c.z; ctx.setTransform(k, 0, 0, k, L.dpr * (c.sx - c.cx * c.z), L.dpr * (c.sy - c.cy * c.z)); }
+function applyCam(c) { const k = L.dpr * c.z, s = shk(); ctx.setTransform(k, 0, 0, k, L.dpr * (c.sx - c.cx * c.z + s.sx), L.dpr * (c.sy - c.cy * c.z + s.sy)); }
 function w2s(c, x, y) { return [c.sx + (x - c.cx) * c.z, c.sy + (y - c.cy) * c.z]; }
-function screen() { ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); }
+function screen() { const s = shk(); ctx.setTransform(L.dpr, 0, 0, L.dpr, L.dpr * s.sx, L.dpr * s.sy); }
 
 /* ============================ texto e balões ============================ */
 function font(px, weight, fam, italic) { ctx.font = (italic ? 'italic ' : '') + (weight || 700) + ' ' + px + 'px ' + (fam || SANS); }
@@ -283,11 +313,12 @@ function onDown(e) {
     Joy.bx = clamp(x, L.sl + Joy.R + 4, L.w - L.sr - Joy.R - 4); Joy.by = clamp(y, L.st + Joy.R + 50, L.h - L.sb - Joy.R - 4);
     Joy.kx = x; Joy.ky = y; joyUpdate();
   }
+  if (sc && sc.pdown) sc.pdown(x, y, e.pointerId, e.pointerType);
   if (sc && sc.tap) sc.tap(x, y);
   e.preventDefault();
 }
-function onMove(e) { if (Joy.active && e.pointerId === Joy.id) { Joy.kx = e.clientX; Joy.ky = e.clientY; joyUpdate(); } }
-function onUp(e) { if (Joy.active && e.pointerId === Joy.id) { Joy.active = false; Joy.id = null; Joy.vx = Joy.vy = 0; } }
+function onMove(e) { if (Joy.active && e.pointerId === Joy.id) { Joy.kx = e.clientX; Joy.ky = e.clientY; joyUpdate(); } const sc = Game.scene; if (sc && sc.pmove && !Game.paused) sc.pmove(e.clientX, e.clientY, e.pointerId); }
+function onUp(e) { if (Joy.active && e.pointerId === Joy.id) { Joy.active = false; Joy.id = null; Joy.vx = Joy.vy = 0; } const sc = Game.scene; if (sc && sc.pup) sc.pup(e.pointerId); }
 function releaseJoy() { Joy.active = false; Joy.id = null; Joy.vx = Joy.vy = 0; }
 const KEYMAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd' };
 function onKey(e, down) {
@@ -397,8 +428,9 @@ const Sfx = {
 const UI = {
   pause: $('bPause'), sound: $('bSound'), skip: $('bSkip'), title: $('titleBtns'), play: $('bPlay'), rever: $('bRever'),
   lose: $('loseBtns'), revanche: $('bRevanche'), again: $('bAgain'), pauseOv: $('pauseOv'), rot: $('rotOv'),
+  rever2: $('bRever2'), sleep: $('sleepBtns'), retry: $('retryBtns'),
   show(el, on) { el.classList.toggle('hide', !on); },
-  reset() { [this.pause, this.skip, this.title, this.lose, this.again, this.pauseOv].forEach(e => this.show(e, false)); },
+  reset() { [this.pause, this.skip, this.title, this.lose, this.again, this.pauseOv, this.sleep, this.retry].forEach(e => this.show(e, false)); },
 };
 
 /* ============================ jogo / laço ============================ */
@@ -435,9 +467,10 @@ function frame(t) {
     acc += dt; let n = 0;
     while (acc >= STEP && n < 14) { sc.update(STEP); acc -= STEP; n++; }
     if (n >= 14) acc = 0;
-    Sfx.musicTick();
+    Sfx.musicTick(); Juice.update(dt);
   }
   sc.render(Game.paused ? 0 : dt);
+  Juice.draw();
 }
 
 function bindGlobal() {
@@ -464,6 +497,9 @@ function bindGlobal() {
   UI.skip.addEventListener('click', () => Game.action('skip'));
   UI.revanche.addEventListener('click', () => Game.action('revanche'));
   UI.again.addEventListener('click', () => Game.action('again'));
+  UI.rever2.addEventListener('click', () => Game.action('rever2'));
+  $('bSleep').addEventListener('click', () => Game.action('sleep'));
+  $('bRetry').addEventListener('click', () => Game.action('retry'));
 }
 
 /* ============================ a casa (dados, grade, física, rotas) ============================ */
@@ -1114,12 +1150,12 @@ function drawSlippersOnFloor(x, y, glow, t, sc) {
 }
 
 /* caixinha de presente flutuando sobre os chinelos */
-function drawGiftBox(x, y, s, t, a) {
-  if (a <= 0) return;
+function drawGiftBox(x, y, s, t, a, o) {
+  if (a <= 0) return; o = o || {};
   const bob = Math.sin(t * 2.6) * 1.3;
   ctx.save(); ctx.globalAlpha = Math.min(1, a); ctx.translate(x, y); ctx.scale(s, s);
-  el(0, 15, 5 - bob * 0.4, 1.4, 'rgba(59,35,48,.15)');
-  ctx.translate(0, bob);
+  if (!o.noShadow) el(0, 15, 5 - bob * 0.4, 1.4, 'rgba(59,35,48,.15)');
+  ctx.translate(0, bob); if (o.rot) ctx.rotate(o.rot);
   fr(-4.6, -2.2, 9.2, 7.4, 1, '#c2245e', OL, 0.6);
   fr(-5.3, -4.4, 10.6, 2.8, 0.8, '#d9417a', OL, 0.6);
   ctx.fillStyle = '#e8bf74'; ctx.fillRect(-0.9, -4.4, 1.8, 9.6);
@@ -1350,7 +1386,7 @@ function simRace(policy, losses, seed, solo) {
 const Progress = { losses: 0, maeLine: 0 };
 const RaceScene = {
   enter(p) {
-    this.R = newRace(Progress.losses); FX.clear();
+    this.R = newRace(Progress.losses); FX.clear(); Juice.clear();
     this.phase = p.quick ? 'count' : 'ready'; this.pt = 0; this.cam = L.race; this.cache = null; this.dripT = 1; this.tagA = 1;
     this.endT = 0; this.line = ''; this.btn = false;
     this.R.titi.expr = 'auto'; this.R.mae.expr = 'determined';
@@ -1397,7 +1433,10 @@ const RaceScene = {
     c.x = MAP.slip[0] * T; c.y = MAP.slip[1] * T - 0.5; c.vx = c.vy = 0; c.slippers = true; c.squash = 0.9; c.face = 'down'; c.hop = 0;
     Sfx.slipper(); for (let i = 0; i < 7; i++) FX.add({ k: 'dust', x: c.x + Math.cos(i) * 5, y: c.y + Math.sin(i) * 2, vx: Math.cos(i) * 12, vy: Math.sin(i) * 4, life: 0.5 });
     o.expr = w === 'titi' ? 'pout' : 'pout';
-    if (w === 'titi') { Progress.losses = 0; }
+    if (w === 'titi') {
+      Progress.losses = 0; Sfx.fanfare(); Juice.flash = 0.45; Juice.shake(7); Juice.vibrate([40, 30, 90]);
+      const [bx, by] = w2s(this.cam, c.x, c.y - 20); Juice.burst(bx, by, 90, 600);
+    }
     else { Progress.losses++; this.line = CONFIG.derrota.falasMae[Progress.maeLine++ % CONFIG.derrota.falasMae.length]; }
     UI.show(UI.pause, false);
   },
@@ -1512,12 +1551,12 @@ const TitleScene = {
     this.titi = makeChar('titi', 0, 0); this.mae = makeChar('mae', 0, 0);
     this.titi.face = 'down'; this.mae.face = 'down';
     this.titi.expr = 'determined'; this.mae.expr = 'determined'; this.drip = 0.8;
-    UI.show(UI.title, true); UI.show(UI.rever, !!Store.get().presente);
+    UI.show(UI.title, true); UI.show(UI.rever, !!Store.get().presente); UI.show(UI.rever2, !!Store.get().presente2); UI.rever2.textContent = CONFIG.abertura.rever2; Juice.clear();
     UI.play.textContent = CONFIG.abertura.jogar; UI.rever.textContent = CONFIG.abertura.rever;
   },
   exit() { },
   pausable() { return false; },
-  action(a) { if (a === 'play') Game.go('intro'); if (a === 'rever') Game.go('reveal', { replay: true }); },
+  action(a) { if (a === 'play') Game.go('intro'); if (a === 'rever') Game.go('reveal', { replay: true }); if (a === 'rever2') Game.go('gift2'); },
   key(k) { if (k === 'Enter' || k === 'Space') this.action('play'); },
   update(dt) {
     this.t += dt;
@@ -1527,7 +1566,7 @@ const TitleScene = {
   },
   render() {
     drawBackdrop(); screen();
-    const w = L.w, top = L.st + 72, btnTop = L.h - L.sb - 26 - 62 - (Store.get().presente ? 62 : 0) - 14;
+    const w = L.w, top = L.st + 72, btnTop = L.h - L.sb - 26 - 62 - (Store.get().presente ? 62 : 0) - (Store.get().presente2 ? 56 : 0) - 14;
     const rw = Math.min(w - 84, 300);
     ribbon(w / 2, top + 4, rw, 40, CONFIG.abertura.faixa, clamp(w * 0.05, 15, 21));
     const ts = clamp(w * 0.135, 40, 62);
@@ -1570,7 +1609,7 @@ function captionCard(text, a) {
 /* ============================ cena: introdução ============================ */
 const IntroScene = {
   enter() {
-    this.t = 0; FX.clear(); this.steam = 0; this.dripT = 0.5;
+    this.t = 0; FX.clear(); Juice.clear(); this.steam = 0; this.dripT = 0.5;
     this.titi = makeChar('titi', 30, 36); this.mae = makeChar('mae', 165, 46);
     this.titi.face = 'down'; this.mae.face = 'side'; this.mae.dir = -1;
     this.flags = {}; this.water = true;
@@ -1725,7 +1764,7 @@ const GiftArt = {
 };
 
 /* ============================ cena: vitória e revelação ============================ */
-const RV = { ahh: 0.55, pes: 1.4, pesOut: 4.0, drop: 3.6, fall: 4.1, notice: 4.55, ask: 5.0, askOut: 6.7, wipe: 6.9, stage: 8.1, wind0: 8.9, maiara: 10.0, wind1: 11.5, vale: 12.1, produto: 13.0, chegada: 13.8, sig: 14.6, again: 15.6, end: 16 };
+const RV = { ahh: 0.55, pes: 1.4, pesOut: 4.0, drop: 3.6, fall: 4.1, notice: 4.55, ask: 5.0, askOut: 6.7, wipe: 6.9, stage: 7.95, wind0: 8.9, maiara: 10.0, wind1: 11.5, vale: 12.1, produto: 13.0, chegada: 13.8, sig: 14.6, again: 15.6, end: 16 };
 const RevealScene = {
   enter(p) {
     this.replay = !!p.replay; this.t = this.replay ? RV.stage - 0.3 : 0; this.flags = {}; FX.clear();
@@ -1737,9 +1776,14 @@ const RevealScene = {
   exit() { Sfx.stopLoop('vento', 0.1); FX.clear(); },
   pausable() { return !this.done; },
   resumed() { if (this.t > RV.wind0 && this.t < RV.wind1) Sfx.loop('vento', { f: 900, q: 0.4, vol: 0.08, type: 'lowpass', a: 0.2 }); },
-  tap() { if (this.t > RV.stage + 0.4 && this.t < RV.end) this.t = RV.end; },
+  tap() {
+    if (this.t > RV.stage + 0.4 && this.t < RV.end) {
+      for (const k of ['dryOn', 'dryOff', 'maiara', 'vale', 'chegada']) this.flags[k] = 1;
+      Sfx.stopLoop('vento', 0.1); this.t = RV.end; Juice.rain(50); Sfx.win();
+    }
+  },
   key(k) { if (k === 'Space' || k === 'Enter') this.tap(); },
-  action(a) { if (a === 'again') Game.go('race', {}); },
+  action(a) { if (a === 'again') Game.go('race', {}); if (a === 'sleep') Game.go('bed'); },
   once(n, t, fn) { if (this.t >= t && !this.flags[n]) { this.flags[n] = 1; fn(); } },
   update(dt) {
     this.t += dt; const t = this.t;
@@ -1759,7 +1803,8 @@ const RevealScene = {
       }
       m.expr = 'pout'; m.face = 'side'; m.dir = ti.x > m.x ? 1 : -1;
       animChar(ti, dt); animChar(m, dt);
-      this.once('whoosh', RV.wipe, () => { Sfx.noise(1.1, { f: 300, to: 3000, q: 0.8, vol: 0.12 }); Sfx.chord(); });
+      this.once('tick0', RV.wipe + 0.15, () => Sfx.tick(0)); this.once('tick1', RV.wipe + 0.45, () => Sfx.tick(1)); this.once('tick2', RV.wipe + 0.7, () => Sfx.tick(2));
+      this.once('tick3', RV.wipe + 0.88, () => Sfx.tick(3));
     }
     if (t >= RV.stage - 0.4) this.updateStage(dt);
     FX.update(dt);
@@ -1767,6 +1812,11 @@ const RevealScene = {
   updateStage(dt) {
     const t = this.t, s = this.star;
     this.once('unlock', RV.stage, () => Store.set({ presente: true }));
+    this.once('boom', RV.stage, () => {   // a caixa de presente explode e revela
+      Juice.flash = 1.15; Juice.shake(10); Juice.vibrate([50, 40, 120]); Sfx.burst(); Sfx.fanfare(); Sfx.chord();
+      const [bx, by] = this.replay ? [L.w / 2, L.h * 0.45] : w2s(this.camAt(RV.stage - 0.01), this.titi.x, this.titi.y - 20);
+      Juice.burst(bx, by, 140, 760);
+    });
     s.wind = t < RV.wind0 ? 0 : t < RV.wind1 ? Math.min(1, (t - RV.wind0) * 3) : Math.max(0, 1 - (t - RV.wind1) * 2);
     s.wet = 1 - E.io(prog(t, RV.wind0 + 0.2, RV.wind1 - 0.3));
     s.vol = E.out(prog(t, RV.wind0 + 0.5, RV.wind1));
@@ -1776,25 +1826,20 @@ const RevealScene = {
     this.once('dryOn', RV.wind0, () => Sfx.loop('vento', { f: 900, q: 0.4, vol: 0.08, type: 'lowpass', a: 0.3 }));
     this.once('dryOff', RV.wind1, () => Sfx.stopLoop('vento', 0.5));
     this.once('maiara', RV.maiara, () => Sfx.sparkle());
-    this.once('vale', RV.vale, () => Sfx.win());
-    this.once('chegada', RV.chegada, () => Sfx.pop());
-    this.once('again', RV.again, () => { UI.show(UI.again, true); UI.again.textContent = CONFIG.revelacao.jogarNovamente; this.done = true; });
+    this.once('vale', RV.vale, () => { Sfx.stamp(); Sfx.win(); Juice.shake(11); Juice.rain(90); Juice.vibrate([30, 30, 60]); });
+    this.once('chegada', RV.chegada, () => { Sfx.pop(); const o = this.layout(); Juice.burst(L.w / 2, o.bY, 28, 380); });
+    this.once('again', RV.again, () => {
+      UI.show(UI.again, true); UI.again.textContent = CONFIG.revelacao.jogarNovamente; this.done = true;
+      UI.show(UI.sleep, true); $('bSleep').textContent = CONFIG.sonho.dormir;
+    });
     animChar(s, dt);
     if (s.wet > 0.35 && Math.random() < dt * 3) this.stageDrops = (this.stageDrops || 0) + 1;
   },
   /* ---------- desenho ---------- */
   render() {
     const t = this.t;
-    if (!this.replay && t < RV.wipe + 1.3) this.renderHouse();
-    if (t >= RV.wipe) {
-      const k = E.in(prog(t, RV.wipe, RV.stage));
-      if (k < 1 && !this.replay) {
-        const ti = this.titi, [sx, sy] = w2s(this.camAt(t), ti.x, ti.y - 30), R = Math.hypot(L.w, L.h) * 1.05 * k;
-        screen(); ctx.save(); ctx.beginPath(); ctx.arc(sx, sy, R, 0, TAU); ctx.clip(); this.renderStage(); ctx.restore();
-        ctx.strokeStyle = '#c2245e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, TAU); ctx.stroke();
-        ctx.strokeStyle = '#c9a063'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, R + 6, 0, TAU); ctx.stroke();
-      } else this.renderStage();
-    }
+    if (!this.replay && t < RV.stage) this.renderHouse();
+    else this.renderStage();
   },
   camAt(t) {
     const ti = this.titi, z1 = Math.min(L.race.z * 3.4, L.w / 70), z2 = Math.min(L.race.z * 4.2, L.w / 56);
@@ -1812,7 +1857,11 @@ const RevealScene = {
     drawCharsOccluded([ti, this.mae]);
     if (this.drop) { const d = this.drop, x = ti.x + 6.5, y = ti.y - 12.5 + d.y, r = d.r; ctx.fillStyle = 'rgba(120,180,230,.95)'; ctx.beginPath(); ctx.moveTo(x, y - r * 1.7); ctx.quadraticCurveTo(x + r, y, x, y + r * 0.6); ctx.quadraticCurveTo(x - r, y, x, y - r * 1.7); ctx.fill(); el(x - r * 0.3, y - r * 0.3, r * 0.25, r * 0.25, '#fff'); }
     FX.draw();
-    // legenda "Pés quentinhos."
+    // a caixa de presente: flutua sobre a Titi e, no fim, treme e explode
+    if (t < RV.wipe) drawGiftBox(ti.x, ti.y - 50, 1.25, t, prog(t, 0.2, 0.6), { noShadow: true });
+    else { const k = prog(t, RV.wipe, RV.wipe + 0.3), sh = prog(t, RV.wipe, RV.stage); rays(ti.x, ti.y - 24, 40 * sh, sh * 0.9, t * 3); drawGiftBox(ti.x, lerp(ti.y - 50, ti.y - 24, E.io(k)), lerp(1.25, 2.1, E.io(k)), 0, 1, { noShadow: true, rot: Math.sin(t * 46) * 0.25 * sh }); }
+    if (t < 1.9) winBanner(CONFIG.vitoria.ganhou, prog(t, 0, 0.2) * (1 - prog(t, 1.5, 1.9)), t);
+    // legenda "Pés quentinhos"
     const a = prog(t, RV.pes, RV.pes + 0.6) * (1 - prog(t, RV.pesOut, RV.pesOut + 0.5));
     if (a > 0) {
       screen(); ctx.save(); ctx.globalAlpha = a; const fs = clamp(L.w * 0.085, 28, 40), y = L.thumbTop + (L.h - L.sb - L.thumbTop) * 0.42 + (1 - E.out(a)) * 12;
@@ -1820,11 +1869,11 @@ const RevealScene = {
       ctx.lineWidth = 6; ctx.strokeStyle = '#fbf1e6'; ctx.lineJoin = 'round'; ctx.strokeText(CONFIG.vitoria.pesQuentinhos, L.w / 2, y);
       ctx.fillStyle = '#c2245e'; ctx.fillText(CONFIG.vitoria.pesQuentinhos, L.w / 2, y); ctx.restore();
     }
-    if (t > RV.ask && t < RV.wipe + 0.4) { const [sx, sy] = w2s(c, ti.x, ti.y - 44); bubble(sx, sy, CONFIG.vitoria.eOCabelo, prog(t, RV.ask, RV.ask + 0.3)); }
+    if (t > RV.ask && t < RV.wipe + 0.2) { const [sx, sy] = w2s(c, ti.x, ti.y - 44); bubble(sx, sy, CONFIG.vitoria.eOCabelo, prog(t, RV.ask, RV.ask + 0.3)); }
   },
   layout() {
     const w = L.w, h = L.h, cw = Math.min(w - L.sl - L.sr - 40, 420), cx = w / 2;
-    const top = L.st + 62, bottom = h - L.sb - 52;
+    const top = L.st + 62, bottom = h - L.sb - 52 - 64;
     const fp = clamp(w * 0.045, 14.5, 19), fpr = clamp(w * 0.056, 17, 24), fb = clamp(w * 0.048, 15.5, 20), fsg = clamp(w * 0.058, 18, 25);
     font(100, 900, SERIF); const parts = CONFIG.revelacao.vale.split(' '), longest = Math.max(...parts.map(p => ctx.measureText(p).width));
     let fv = Math.min(cw * 0.92 / longest * 100, (h - L.st - L.sb) * 0.105, 104);
@@ -1893,6 +1942,7 @@ const RevealScene = {
       ctx.fillStyle = '#3b2330'; ctx.fillText(CONFIG.revelacao.maiara, w / 2, yy + 0.5); ctx.restore();
     }
     const a2 = prog(t, RV.vale, RV.vale + 0.45);
+    if (a2 > 0) rays(w / 2, o.valeY + o.fv * 0.5, w * 0.7, 0.5 * (1 - prog(t, RV.vale + 1, RV.vale + 3)), t, 'rgba(255,226,160,.8)');
     if (a2 > 0) {
       ctx.save(); ctx.globalAlpha = Math.min(1, a2 * 1.6); const sc = 1 + (1 - E.out(a2)) * 0.35;
       ctx.translate(w / 2, o.valeY); ctx.scale(sc, sc);
@@ -1921,6 +1971,469 @@ function fancyTitleLines(lines, cx, y, size) {
   });
   ctx.textBaseline = 'middle';
 }
+
+/* ============================ comemoração (confete, flash, tremida, vibração) ============================ */
+const CONF_COLORS = ['#c2245e', '#f2b3c4', '#e8bf74', '#fff3e6', '#2f8072', '#d9417a', '#f6d98e'];
+const Juice = {
+  parts: [], flash: 0, shakeA: 0, sx: 0, sy: 0,
+  clear() { this.parts.length = 0; this.flash = 0; this.shakeA = 0; this.sx = this.sy = 0; },
+  update(dt) {
+    this.flash = Math.max(0, this.flash - dt * 2.4);
+    this.shakeA = Math.max(0, this.shakeA - dt * 20);
+    this.sx = (Math.random() * 2 - 1) * this.shakeA; this.sy = (Math.random() * 2 - 1) * this.shakeA;
+    for (const p of this.parts) {
+      p.age += dt; const k = Math.max(0, 1 - p.drag * dt);
+      p.vx *= k; p.vy = p.vy * k + p.g * dt;
+      p.x += p.vx * dt + Math.sin(p.age * p.fl + p.ph) * p.sw * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    }
+    this.parts = this.parts.filter(p => p.age < p.life && p.y < L.h + 40);
+  },
+  piece(x, y, vx, vy, kind) {
+    this.parts.push({ x, y, vx, vy, kind: kind || (Math.random() < 0.75 ? 'paper' : 'star'), age: 0, life: 3.2 + Math.random() * 1.5,
+      g: 380, drag: 1.6, fl: 6 + Math.random() * 6, ph: Math.random() * TAU, sw: 40 + Math.random() * 50, rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 14,
+      w: 6 + Math.random() * 5, h: 9 + Math.random() * 6, c: CONF_COLORS[(Math.random() * CONF_COLORS.length) | 0] });
+  },
+  burst(x, y, n, power) {
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6, v = (power || 520) * (0.45 + Math.random() * 0.6); this.piece(x, y, Math.cos(a) * v, Math.sin(a) * v); }
+  },
+  rain(n) { for (let i = 0; i < n; i++) this.piece(Math.random() * L.w, -20 - Math.random() * L.h * 0.5, (Math.random() - 0.5) * 60, 60 + Math.random() * 120); },
+  shake(a) { this.shakeA = Math.max(this.shakeA, a); },
+  vibrate(p) { try { if (navigator.vibrate && !(navigator.userActivation && !navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) { } },
+  draw() {
+    if (!this.parts.length && this.flash <= 0) return;
+    ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+    for (const p of this.parts) {
+      const fade = Math.min(1, (p.life - p.age) * 2);
+      ctx.save(); ctx.globalAlpha = fade; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.kind === 'star') { const r = p.w * 0.8; ctx.fillStyle = '#e8bf74'; ctx.beginPath(); for (let k = 0; k < 8; k++) { const rr = k % 2 ? r * 0.4 : r, a = k * Math.PI / 4; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+      else { ctx.scale(1, Math.cos(p.age * p.fl)); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      ctx.restore();
+    }
+    if (this.flash > 0) { ctx.fillStyle = 'rgba(255,250,240,' + Math.min(1, this.flash) + ')'; ctx.fillRect(0, 0, L.w, L.h); }
+  },
+};
+/* raios de luz girando (atrás de algo que acabou de aparecer) */
+function rays(x, y, r, a, t, col) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.5); ctx.globalAlpha = a;
+  const g = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r); g.addColorStop(0, col || 'rgba(255,226,160,.9)'); g.addColorStop(1, 'rgba(255,226,160,0)');
+  ctx.fillStyle = g;
+  for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, i * TAU / 12, i * TAU / 12 + TAU / 30); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+/* faixa grande de vitória */
+function winBanner(text, a, t) {
+  if (a <= 0) return; screen();
+  const y = L.st + Math.max(110, L.h * 0.2), s = E.back(clamp(a * 1.4, 0, 1));
+  rays(L.w / 2, y, L.w * 0.75, a * 0.8, t);
+  ctx.save(); ctx.globalAlpha = clamp(a * 2, 0, 1); ctx.translate(L.w / 2, y); ctx.scale(s, s); ctx.rotate(Math.sin(t * 7) * 0.02);
+  let fs = 64; font(fs, 900, SERIF); fs = Math.min(64, fs * (L.w - L.sl - L.sr - 40) / ctx.measureText(text).width); font(fs, 900, SERIF); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#c9a063'; ctx.fillText(text, fs * 0.05, fs * 0.07);
+  ctx.lineWidth = fs * 0.14; ctx.strokeStyle = '#fff8f2'; ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = '#c2245e'; ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+/* sons de comemoração e do laser */
+Object.assign(Sfx, {
+  fanfare() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, 0.22, { type: 'triangle', vol: 0.12, at: i * 0.07 })); [523, 659, 784].forEach(f => this.tone(f, 1.1, { type: 'sine', vol: 0.07, at: 0.38, a: 0.04 })); this.sparkle(); },
+  stamp() { this.tone(110, 0.25, { type: 'sine', vol: 0.3, to: 55 }); this.noise(0.12, { f: 400, q: 0.7, vol: 0.18, type: 'lowpass' }); },
+  tick(i) { this.tone(700 + i * 180, 0.07, { type: 'square', vol: 0.05 }); },
+  burst() { this.noise(0.5, { f: 800, to: 5000, q: 0.6, vol: 0.16 }); this.tone(220, 0.5, { type: 'sine', vol: 0.12, to: 880 }); },
+  zap() { this.noise(0.06, { f: 5200, q: 3, vol: 0.035, type: 'bandpass' }); },
+  ding() { this.tone(1568, 0.25, { type: 'sine', vol: 0.08 }); this.tone(2093, 0.3, { type: 'sine', vol: 0.05, at: 0.05 }); },
+  scream() { this.tone(900, 0.6, { type: 'sawtooth', vol: 0.04, to: 300 }); },
+  dreamy() { [262, 311, 370, 466].forEach((f, i) => this.tone(f, 1.6, { type: 'sine', vol: 0.05, at: i * 0.18, a: 0.3 })); },
+});
+
+/* ============================ retratos (pesadelo e cartão 2) ============================ */
+/* coordenadas iguais às do personagem: cabeça em (0,-29), raio ~8.3 */
+const WZ = [   // zonas de ruga
+  { n: 'testa', x: 0, y: -32.9, r: 3.4 }, { n: 'onze', x: 0, y: -30.4, r: 1.7 },
+  { n: 'galinhaE', x: -6.7, y: -28.2, r: 2.1 }, { n: 'galinhaD', x: 6.7, y: -28.2, r: 2.1 },
+  { n: 'olheiraE', x: -3.1, y: -26.6, r: 1.7 }, { n: 'olheiraD', x: 3.1, y: -26.6, r: 1.7 },
+  { n: 'bigodeE', x: -3.4, y: -25, r: 1.9 }, { n: 'bigodeD', x: 3.4, y: -25, r: 1.9 },
+  { n: 'boca', x: 0, y: -22.6, r: 2.4 },
+];
+function drawWrinkle(z, d, t) {
+  if (d < 0.04) return;
+  const col = 'rgba(128,72,62,' + (0.22 + 0.5 * d) + ')', lw = 0.18 + 0.32 * d;
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  const wav = (x0, x1, y, amp) => { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const x = lerp(x0, x1, i / 10); const yy = y + Math.sin(i * 1.3 + y) * amp; i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); };
+  const s = z.x < 0 ? -1 : 1, len = 0.4 + 0.6 * d;
+  switch (z.n) {
+    case 'testa': for (const [y, w] of [[-33.6, 3.8], [-32.9, 4.4], [-32.2, 3.8]]) wav(-w * len, w * len, y, 0.12 + d * 0.1); break;
+    case 'onze': line([-0.6, -31.5, -0.5, -31.5 + 1.6 * len], col, lw); line([0.6, -31.5, 0.5, -31.5 + 1.6 * len], col, lw); break;
+    case 'galinhaE': case 'galinhaD':
+      for (const dy of [-1.3, 0, 1.3]) line([s * 5.2, -28.3 + dy * 0.3, s * (5.2 + 2.6 * len), -28.3 + dy * (0.6 + len * 0.6)], col, lw); break;
+    case 'olheiraE': case 'olheiraD':
+      ctx.fillStyle = 'rgba(140,90,130,' + 0.22 * d + ')'; ctx.beginPath(); ctx.ellipse(s * 3.1, -26.6, 1.9, 0.75, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(s * 3.1, -27.1, 1.6 * len + 0.3, 0.7, 0, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); break;
+    case 'bigodeE': case 'bigodeD':
+      ctx.beginPath(); ctx.moveTo(s * 2, -26.8); ctx.quadraticCurveTo(s * 3.9, -25.6, s * (3.2 + 0.4 * len), -23.4 + (1 - len) * 1.2); ctx.stroke(); break;
+    case 'boca': for (const k of [-1, 1]) line([k * 2.2, -24.3, k * 2.6, -24.3 + 2.2 * len], col, lw); line([-1, -23.4, 1, -23.4], 'rgba(128,72,62,' + 0.4 * d + ')', lw * 0.7); break;
+  }
+}
+/* busto genérico (roupa) */
+function bust(col, col2, neckSkin) {
+  ctx.beginPath(); ctx.moveTo(-17, 2); ctx.lineTo(-15.5, -13); ctx.quadraticCurveTo(-13.5, -19.6, -5.6, -20.8); ctx.lineTo(5.6, -20.8); ctx.quadraticCurveTo(13.5, -19.6, 15.5, -13); ctx.lineTo(17, 2); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 0.8; ctx.stroke();
+  fr(-2.4, -23.5, 4.8, 3.4, 1, neckSkin || SKIN);
+}
+/* Titi de perto. o = { depths, aging, expr, band, t, look, glow } */
+function drawTitiPortrait(x, y, S, o) {
+  const pc = o.pc || (o.pc = makeChar('titi', 0, 0));
+  pc.vol = 1; pc.wet = 0; pc.wind = 0; pc.t = o.t; pc.blink = o.blink || 0; pc.lookX = o.look || 0; pc.talk = 0; pc.who = 'titi';
+  const ag = o.aging || 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(S, S); ctx.translate(0, 29);
+  titiBackHair(pc, false);
+  if (ag > 0.05) { ctx.save(); ctx.globalAlpha = ag * 0.85; for (let k = -4; k <= 4; k++) line([k * 2.3, -36, k * 3.1 + Math.sin(k) * 1.5, -14], '#d9d4cf', 0.7); ctx.restore(); }
+  bust('#f4abc0', '#e38aa5');
+  ctx.fillStyle = '#fff3ea'; ctx.beginPath(); ctx.moveTo(-5.6, -20.8); ctx.lineTo(0, -12); ctx.lineTo(5.6, -20.8); ctx.lineTo(3.4, -20.8); ctx.lineTo(0, -15.2); ctx.lineTo(-3.4, -20.8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.moveTo(-3.4, -20.8); ctx.lineTo(0, -15.2); ctx.lineTo(3.4, -20.8); ctx.closePath(); ctx.fill();
+  const skin = ag > 0 ? mix(SKIN, '#dcc4b6', ag * 0.7) : SKIN;
+  if (o.glow) { const g = ctx.createRadialGradient(0, -29, 2, 0, -29, 16); g.addColorStop(0, 'rgba(255,250,235,' + 0.8 * o.glow + ')'); g.addColorStop(1, 'rgba(255,250,235,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -29, 16, 0, TAU); ctx.fill(); }
+  el(0, -29, 8.3, 8, skin, OL, 0.85);
+  if (o.band) {
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, -29, 8.3, 8, 0, 0, TAU); ctx.clip();
+    const [h0, h1] = titiHairCols(pc); ctx.fillStyle = h0; ctx.fillRect(-9, -40, 18, 5.6);
+    for (let k = -3; k <= 3; k++) line([k * 2, -34.6, k * 2.3, -38], h1, 0.4);
+    ctx.restore();
+    ctx.strokeStyle = OL; ctx.lineWidth = 2.9; ctx.beginPath(); ctx.ellipse(0, -29.2, 8.6, 8.3, 0, Math.PI * 1.13, Math.PI * 1.87); ctx.stroke();
+    ctx.strokeStyle = '#f7b9cc'; ctx.lineWidth = 2.1; ctx.stroke();
+    for (const k of [-1, 1]) el(k * 1.7, -38.4, 1.9, 1.2, '#f7b9cc', OL, 0.5, k * 0.5); el(0, -38.2, 0.8, 0.8, '#e38aa5', OL, 0.4);
+  }
+  ctx.fillStyle = 'rgba(240,110,130,' + (0.38 * (1 - ag * 0.6)) + ')'; ctx.beginPath(); ctx.ellipse(-4.8, -26, 1.9, 1.2, 0, 0, TAU); ctx.ellipse(4.8, -26, 1.9, 1.2, 0, 0, TAU); ctx.fill();
+  eyes(pc, 'down', o.expr); mouth(pc, 'down', o.expr);
+  if (o.depths) WZ.forEach((z, i) => drawWrinkle(z, o.depths[i], o.t));
+  if (!o.band) titiBangs(pc, 'down');
+  titiFrontLocks(pc, false);
+  ctx.restore();
+}
+/* Anne: cabelo castanho escuro, longo e ondulado, risca no meio, sorriso grande, blusa branca, dourado. o = { expr, talk, t, hand } */
+const AN = { skin: '#f4cdb3', skin2: '#e5b195', h0: '#4a2c22', h1: '#2e1a14', h2: '#80523f' };
+function annePath(side, t, front) {
+  const pts = [];
+  for (let i = 0; i <= 12; i++) { const q = i / 12, y = lerp(front ? -36.5 : -31, -6, q); const w = (front ? 7.6 + q * 3.6 : 9.6 + q * 5.2) + Math.sin(q * 9 + t * 1.5 + side) * (0.6 + q * 1.3); pts.push([side * w, y]); }
+  return pts;
+}
+function drawAnne(x, y, S, o) {
+  const t = o.t || 0, ex = o.expr || 'smile';
+  ctx.save(); ctx.translate(x, y); ctx.scale(S, S); ctx.translate(0, 29);
+  // cabelo de trás (volume com ondas)
+  ctx.beginPath(); ctx.moveTo(-9.6, -31); ctx.ellipse(0, -30.5, 9.8, 9.6, 0, Math.PI, TAU);
+  smoothThrough(annePath(1, t, false), false);
+  for (let j = 1; j <= 5; j++) { const xx = lerp(14.8, -14.8, j / 5); ctx.quadraticCurveTo(lerp(14.8, -14.8, (j - 0.5) / 5), -3.6, xx, -6); }
+  smoothThrough(annePath(-1, t, false).reverse(), false); ctx.closePath();
+  ctx.fillStyle = AN.h0; ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 0.8; ctx.stroke();
+  // ombros de fora (blusa sem manga, gola alta) e colar
+  ctx.beginPath(); ctx.moveTo(-17, 2); ctx.lineTo(-15.5, -13); ctx.quadraticCurveTo(-13.5, -19.6, -5.6, -20.8); ctx.lineTo(5.6, -20.8); ctx.quadraticCurveTo(13.5, -19.6, 15.5, -13); ctx.lineTo(17, 2); ctx.closePath();
+  ctx.fillStyle = AN.skin; ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(-9.5, -15); ctx.quadraticCurveTo(-6, -20, -3, -22.4); ctx.lineTo(3, -22.4); ctx.quadraticCurveTo(6, -20, 9.5, -15); ctx.lineTo(11, 2); ctx.closePath();
+  ctx.fillStyle = '#fbfaf7'; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = AN.skin; ctx.beginPath(); ctx.moveTo(-1.6, -19.6); ctx.lineTo(0, -15.5); ctx.lineTo(1.6, -19.6); ctx.closePath(); ctx.fill(); line([-1.6, -19.6, 0, -15.5, 1.6, -19.6], OL, 0.4);
+  ctx.strokeStyle = '#d6a64f'; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.ellipse(0, -21, 3.2, 1.6, 0, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+  fr(-2.3, -23.6, 4.6, 2.2, 1, AN.skin);
+  // rosto
+  el(0, -29, 8.1, 8, AN.skin, OL, 0.85);
+  ctx.fillStyle = 'rgba(232,120,120,.35)'; ctx.beginPath(); ctx.ellipse(-4.7, -25.9, 1.9, 1.2, 0, 0, TAU); ctx.ellipse(4.7, -25.9, 1.9, 1.2, 0, 0, TAU); ctx.fill();
+  const worried = ex === 'neurotic';
+  for (const s of [-1, 1]) {   // sobrancelhas arqueadas, olhos com cílios
+    const bx = s * 3.2, by = worried ? -32 : -31.3;
+    ctx.beginPath(); ctx.moveTo(bx - s * 1.6, by + 0.5); ctx.quadraticCurveTo(bx, by - (worried ? 1.3 : 0.8), bx + s * 1.8, by + (worried ? -0.2 : 0.4)); ctx.strokeStyle = '#3a241c'; ctx.lineWidth = 0.8; ctx.stroke();
+    if (ex === 'smile' || ex === 'happy') { ctx.beginPath(); ctx.arc(s * 3.1, -27.7, 1.35, Math.PI * 1.1, Math.PI * 1.9); ctx.strokeStyle = OL; ctx.lineWidth = 0.9; ctx.stroke(); }
+    else { el(s * 3.1, -28.1, worried ? 1.15 : 1, worried ? 1.5 : 1.3, '#2b1a16'); el(s * 3.1 + 0.35, -28.6, 0.38, 0.38, '#fff'); }
+    line([s * 4.1, -28.9, s * 5, -29.6], OL, 0.5); line([s * 3.6, -29.3, s * 4.2, -30.2], OL, 0.45);
+  }
+  line([0.3, -27.2, 0.8, -25.9, 0.1, -25.7], AN.skin2, 0.5);
+  // boca: o sorriso grande dela
+  const open = o.talk ? (Math.sin(t * 24) > 0 ? 1 : 0.55) : 1;
+  if (worried && o.talk) { el(0, -23.6, 1.6, 1.2 * open + 0.3, '#8e2f3c', OL, 0.5); }
+  else {
+    ctx.beginPath(); ctx.moveTo(-3, -24.6); ctx.quadraticCurveTo(0, -24.9, 3, -24.6); ctx.quadraticCurveTo(0, -24.6 + 3.4 * open, -3, -24.6); ctx.closePath();
+    ctx.fillStyle = '#8e2f3c'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(-3, -24.8, 6, 1.25); ctx.restore();
+    ctx.strokeStyle = '#c77a72'; ctx.lineWidth = 0.7; ctx.stroke();
+  }
+  // cabelo da frente: risca no meio, ondas caindo pelos ombros
+  for (const s of [-1, 1]) {
+    const pts = annePath(s, t + 1, true), inner = pts.map(p => [p[0] - s * (2.2 + Math.max(0, (p[1] + 30) * 0.12)), p[1]]);
+    ctx.beginPath(); ctx.moveTo(0, -37.8); ctx.quadraticCurveTo(s * 5, -38, s * 7.6, -34); smoothThrough(pts.slice(2), false);
+    smoothThrough(inner.slice(2).reverse(), false); ctx.quadraticCurveTo(s * 3.5, -34.5, 0, -37.8); ctx.closePath();
+    ctx.fillStyle = AN.h0; ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = 0.75; ctx.stroke();
+    ctx.beginPath(); smoothThrough(pts.slice(3, 11).map(p => [p[0] - s * 1.2, p[1]]), true); ctx.strokeStyle = AN.h2; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.beginPath(); smoothThrough(pts.slice(5, 12).map(p => [p[0] - s * 0.4, p[1]]), true); ctx.strokeStyle = AN.h1; ctx.lineWidth = 0.4; ctx.stroke();
+  }
+  // mão: no rosto (como na foto) ou com o dedinho levantado
+  if (o.hand) {
+    const hx = o.hand === 'finger' ? 10.5 : 6.4, hy = o.hand === 'finger' ? -30 : -24.2;
+    ctx.strokeStyle = OL; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(o.hand === 'finger' ? 14 : 9, 2); ctx.quadraticCurveTo(hx + 3, hy + 10, hx, hy + 1.5); ctx.stroke();
+    ctx.strokeStyle = AN.skin; ctx.lineWidth = 2.3; ctx.stroke();
+    el(hx, hy, 1.7, 2, AN.skin, OL, 0.5);
+    if (o.hand === 'finger') { const wag = Math.sin(t * 12) * 0.6; line([hx + wag * 0.3, hy - 1.4, hx + wag, hy - 4.6], OL, 1.5); line([hx + wag * 0.3, hy - 1.4, hx + wag, hy - 4.6], AN.skin, 0.8); }
+    ctx.strokeStyle = '#d6a64f'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.ellipse(hx + (o.hand === 'finger' ? 1.4 : 1.2), hy + 4.6, 1.6, 0.6, -0.4, 0, TAU); ctx.stroke();
+  }
+  for (const s of [-1, 1]) el(s * 8.2, -25.4, 0.55, 0.55, '#d6a64f');
+  ctx.restore();
+}
+
+/* ============================ cena: hora de dormir ============================ */
+function drawLying(x, y, t, mood) {
+  // cabelo espalhado no travesseiro
+  ctx.save(); ctx.translate(x, y);
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (1.05 + i / 8 * 0.9); el(Math.cos(a) * 7.5, -1 + Math.sin(a) * 5.5, 4.2, 2.4, i % 2 ? '#ecca8f' : '#dcb676', OL, 0.5, a); }
+  el(0, 1, 7, 6.6, SKIN, OL, 0.8);
+  ctx.fillStyle = 'rgba(240,110,130,.4)'; ctx.beginPath(); ctx.ellipse(-4, 2.8, 1.5, 1, 0, 0, TAU); ctx.ellipse(4, 2.8, 1.5, 1, 0, 0, TAU); ctx.fill();
+  for (const s of [-1, 1]) { ctx.beginPath(); if (mood === 'bad') { ctx.moveTo(s * 1.4, 0.2); ctx.lineTo(s * 3.6, 0.8); } else ctx.arc(s * 2.6, 0.6, 1.1, 0.1 * Math.PI, 0.9 * Math.PI); ctx.strokeStyle = OL; ctx.lineWidth = 0.7; ctx.stroke(); }
+  if (mood === 'bad') { line([-1.2, 4.2, 0, 3.6, 1.2, 4.2], OL, 0.6); el(5.6, -2.5, 0.9, 1.3, 'rgba(150,200,240,.9)'); }
+  else { ctx.beginPath(); ctx.arc(0, 3.4, 1.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = OL; ctx.lineWidth = 0.6; ctx.stroke(); }
+  // edredom por cima do corpo (com a barriguinha)
+  fr(-11, 7, 22, 41, 4, '#f3c1cd', OL, 0.8); el(0, 24, 7.5, 6, '#f6d0d9', OL, 0.6);
+  fr(-11, 7, 22, 4, 2, '#fffaf4', OL, 0.6);
+  ctx.restore();
+}
+const BedScene = {
+  enter() {
+    this.t = 0; this.flags = {}; Juice.clear(); FX.clear();
+    const c = makeChar('titi', 140, 92); c.vol = 1; c.wet = 0; c.slippers = true; c.cold = 0; c.floorRug = true; c.expr = 'neutral';
+    this.titi = c; this.lying = false;
+  },
+  exit() { },
+  pausable() { return true; },
+  tap() { if (this.t > 0.8) Game.go('dream'); },
+  key(k) { if (k === 'Space' || k === 'Enter') this.tap(); },
+  once(n, t, fn) { if (this.t >= t && !this.flags[n]) { this.flags[n] = 1; fn(); } },
+  update(dt) {
+    this.t += dt; const t = this.t, c = this.titi;
+    if (!this.lying) {
+      IntroScene.path.call(this, c, [[0, 140, 92], [0.5, 140, 92], [1.9, 183, 50]], dt);
+      c.expr = t > 1.2 ? 'happy' : 'neutral'; animChar(c, dt);
+    }
+    this.once('bed', 2.05, () => { this.lying = true; Sfx.pop(); });
+    this.once('lamp', 3.0, () => Sfx.click());
+    this.once('dream', 4.7, () => Sfx.dreamy());
+    if (t > 6.4) Game.go('dream');
+  },
+  render() {
+    const t = this.t, z = Math.min(L.w / 170, L.h / 150), c = cam(205, 52, z);
+    c.sy = Math.max(L.st + 40 + 76 * z, L.h * 0.3);
+    drawBackdrop(); applyCam(c); drawHouse(camRect(c));
+    if (this.lying) { const k = E.back(prog(t, 2.05, 2.4)); ctx.save(); ctx.translate(209, 14); ctx.scale(k, k); drawLying(0, 0, t, t > 4.6 ? 'bad' : 'good'); ctx.restore(); }
+    else drawCharsOccluded([this.titi]);
+    const night = prog(t, 2.6, 3.4) * 0.55;
+    const lampOn = t < 3.0;
+    if (lampOn) { const g = ctx.createRadialGradient(180, 2, 1, 180, 2, 40); g.addColorStop(0, 'rgba(255,215,140,.45)'); g.addColorStop(1, 'rgba(255,215,140,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(180, 2, 40, 0, TAU); ctx.fill(); }
+    screen(); ctx.fillStyle = 'rgba(28,22,64,' + night + ')'; ctx.fillRect(0, 0, L.w, L.h);
+    if (night > 0) { const [mx, my] = w2s(c, 245, -6); el(mx, my, 9 * z * 0.4, 9 * z * 0.4, 'rgba(255,248,220,' + night * 1.4 + ')'); }
+    // Zzz
+    const [hx, hy] = w2s(c, 209, 8);
+    if (t > 3.3 && t < 5.3) for (let i = 0; i < 3; i++) { const ph = ((t - 3.3) * 0.7 + i / 3) % 1; ctx.save(); ctx.globalAlpha = Math.sin(ph * Math.PI); font(14 + i * 5 + ph * 8, 900, SERIF); ctx.fillStyle = '#fff8f2'; ctx.textAlign = 'center'; ctx.fillText('z', hx + 18 + ph * 40 + i * 6, hy - 20 - ph * 70); ctx.restore(); }
+    // o sonho vira pesadelo: ondas roxas saindo da cabeça
+    if (t > 4.7) {
+      const k = prog(t, 4.7, 6.4);
+      for (let i = 0; i < 6; i++) { const r = ((k * 2 + i / 6) % 1) * Math.hypot(L.w, L.h) * 0.7; ctx.strokeStyle = 'rgba(160,90,200,' + (0.5 * (1 - r / (Math.hypot(L.w, L.h) * 0.7))) + ')'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(hx, hy, r, 0, TAU); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(42,24,56,' + E.in(prog(t, 5.4, 6.4)) + ')'; ctx.fillRect(0, 0, L.w, L.h);
+    }
+    if (t < 0.6) { ctx.fillStyle = 'rgba(251,241,230,' + (1 - t / 0.6) + ')'; ctx.fillRect(0, 0, L.w, L.h); }
+  },
+};
+
+/* ============================ cena: o pesadelo das rugas ============================ */
+const DreamState = { losses: 0 };
+const DREAM = { grow: 0.13, heal: 2.3, target: 13, lose: 0.8 };
+const DreamScene = {
+  enter(p) {
+    this.t = 0; this.pt = 0; this.phase = 'intro'; this.endT = 0; this.btn = false; this.bgKey = ''; Juice.clear();
+    this.d = WZ.map(() => 0); this.active = WZ.map(() => false); this.rate = WZ.map(() => 0.85 + Math.random() * 0.3);
+    this.order = [0, 2, 3, 1, 6, 7, 4, 5, 8]; this.nAct = 0; this.P = 0; this.mean = 0;
+    this.laser = { on: false, id: null, fx: 0, fy: 0, off: 72 }; this.zapCd = 0; this.sp = []; this.pc = { pc: null };
+    this.mul = Math.pow(0.84, DreamState.losses);
+    const L0 = CONFIG.sonho.falasAnne.slice(); for (let i = L0.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [L0[i], L0[j]] = [L0[j], L0[i]]; }
+    this.lines = L0; this.li = 0; this.anne = { side: 1, line: '', t0: -10, next: 0.6 };
+    this.blinkT = 2; this.blink = 0;
+    UI.show(UI.pause, true);
+  },
+  exit() { this.laser.on = false; },
+  pausable() { return this.phase === 'intro' || this.phase === 'play'; },
+  resumed() { },
+  geom() {
+    const S = Math.min(L.w * 0.27, L.h * 0.165) / 8.3, x = L.w / 2, y = Math.max(L.st + 112 + 12 * S, L.h * 0.4);
+    return { S, x, y };
+  },
+  pdown(x, y, id, type) {
+    if (this.phase === 'intro') { this.phase = 'play'; this.pt = 0; }
+    if (this.phase !== 'play') return;
+    this.laser = { on: true, id, fx: x, fy: y, off: type === 'mouse' ? 0 : 72 };
+  },
+  pmove(x, y, id) { if (this.laser.on && id === this.laser.id) { this.laser.fx = x; this.laser.fy = y; } },
+  pup(id) { if (id === this.laser.id) this.laser.on = false; },
+  key(k) { if (this.phase === 'intro' && (k === 'Space' || k === 'Enter')) { this.phase = 'play'; this.pt = 0; } },
+  action(a) { if (a === 'retry') Game.go('dream', { retry: true }); },
+  update(dt) {
+    this.t += dt; this.blinkT -= dt; if (this.blinkT < 0) { this.blink = 0.14; this.blinkT = 2 + Math.random() * 2.5; } this.blink = Math.max(0, this.blink - dt);
+    const g = this.geom();
+    if (this.phase === 'play') {
+      this.pt += dt;
+      while (this.nAct < WZ.length && this.pt >= (this.nAct < 3 ? 0 : (this.nAct - 2) * 1.5)) this.active[this.order[this.nAct++]] = true;
+      const speed = DREAM.grow * this.mul * (1 + this.pt / 24);
+      for (let i = 0; i < WZ.length; i++) if (this.active[i]) this.d[i] = Math.min(1, this.d[i] + speed * this.rate[i] * dt);
+      this.zapCd -= dt;
+      if (this.laser.on) {
+        const tx = this.laser.fx, ty = this.laser.fy - this.laser.off, lx = (tx - g.x) / g.S, ly = (ty - g.y) / g.S - 29;
+        let healed = 0;
+        WZ.forEach((z, i) => {
+          if (Math.hypot(lx - z.x, ly - z.y) > z.r + 2) return;
+          const before = this.d[i], h = Math.min(before, DREAM.heal * dt); this.d[i] -= h; healed += h;
+          if (before > 0.25 && this.d[i] <= 0.001) { Sfx.ding(); for (let k = 0; k < 8; k++) this.spark(g.x + z.x * g.S, g.y + (z.y + 29) * g.S, 'star'); }
+        });
+        if (healed > 0) { this.P = Math.min(1, this.P + healed / DREAM.target); if (this.zapCd <= 0) { this.zapCd = 0.08; Sfx.zap(); } if (Math.random() < 0.6) this.spark(tx, ty, 'dot'); }
+      }
+      this.mean = this.d.reduce((a, b) => a + b, 0) / WZ.length;
+      // a Anne aparecendo com as neuras dela
+      if (this.pt > this.anne.next) { this.anne = { side: -this.anne.side, line: this.lines[this.li++ % this.lines.length], t0: this.pt, next: this.pt + 2.7 + Math.random() * 0.6 }; }
+      if (this.mean >= DREAM.lose) this.end('lost');
+      else if (this.P >= 1) this.end('won');
+    } else if (this.phase === 'lost' || this.phase === 'won') {
+      this.endT += dt;
+      for (let i = 0; i < WZ.length; i++) this.d[i] = this.phase === 'lost' ? Math.min(1, this.d[i] + dt * 2) : Math.max(0, this.d[i] - dt * 3);
+      if (this.phase === 'lost' && this.endT > 1.3 && !this.btn) { this.btn = true; UI.show(UI.retry, true); }
+      if (this.phase === 'won' && this.endT > 2.8) Game.go('gift2');
+    }
+    for (const s of this.sp) { s.age += dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 200 * dt; }
+    this.sp = this.sp.filter(s => s.age < s.life);
+  },
+  spark(x, y, k) { const a = Math.random() * TAU, v = 40 + Math.random() * 120; this.sp.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, age: 0, life: 0.5 + Math.random() * 0.4, k }); },
+  end(r) {
+    this.phase = r; this.endT = 0; this.laser.on = false; UI.show(UI.pause, false);
+    const g = this.geom();
+    if (r === 'lost') { DreamState.losses++; Sfx.scream(); Juice.shake(12); Juice.vibrate(220); this.anne = { side: 1, line: CONFIG.sonho.anneDerrota, t0: this.pt, next: 1e9 }; }
+    else { DreamState.losses = 0; Sfx.fanfare(); Juice.flash = 0.7; Juice.burst(g.x, g.y, 110, 640); Juice.vibrate([40, 30, 90]); this.anne = { side: -1, line: CONFIG.sonho.anneVenceu, t0: this.pt, next: 1e9 }; }
+  },
+  render() {
+    const t = this.t, g = this.geom(), w = L.w, h = L.h;
+    screen();
+    if (this.bgKey !== w + 'x' + h + L.dpr) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const real = ctx; swapCtx(c.getContext('2d')); screen(); const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#24152f'); bg.addColorStop(1, '#4a2752'); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); swapCtx(real); this.bg = c; this.bgKey = w + 'x' + h + L.dpr; }
+    ctx.drawImage(this.bg, 0, 0, w, h);
+    for (let i = 0; i < 4; i++) { const r = ((t * 0.12 + i / 4) % 1) * Math.max(w, h); ctx.strokeStyle = 'rgba(190,120,220,' + 0.12 * (1 - r / Math.max(w, h)) + ')'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(g.x, g.y, r, 0, TAU); ctx.stroke(); }
+    for (let i = 0; i < 6; i++) { // relógios flutuando: o tempo passando
+      const cx = ((i * 97 + t * 14) % (w + 60)) - 30, cy = (h * 0.12 + i * h * 0.15 + Math.sin(t + i) * 10) % h, r = 10 + (i % 3) * 4;
+      ctx.globalAlpha = 0.28; el(cx, cy, r, r, null, '#f2b3c4', 2); line([cx, cy, cx + Math.cos(t * 2 + i) * r * 0.7, cy + Math.sin(t * 2 + i) * r * 0.7], '#f2b3c4', 2); line([cx, cy, cx, cy - r * 0.5], '#f2b3c4', 2); ctx.globalAlpha = 1;
+    }
+    const ag = clamp((this.mean - 0.15) / 0.65, 0, 1);
+    const ex = this.phase === 'won' ? 'happy' : this.phase === 'lost' ? 'surprised' : this.mean > 0.5 ? 'pout' : this.mean > 0.25 ? 'cold' : 'neutral';
+    const look = this.laser.on ? clamp((this.laser.fx - g.x) / (g.S * 10), -1, 1) : Math.sin(t * 0.7) * 0.5;
+    drawTitiPortrait(g.x, g.y, g.S, Object.assign(this.pc, { depths: this.d, aging: this.phase === 'won' ? 0 : ag, expr: ex === 'cold' ? 'pout' : ex, band: true, t, blink: this.blink, look, glow: this.phase === 'won' ? prog(this.endT, 0, 0.5) : 0 }));
+    // faíscas
+    for (const s of this.sp) { const a = 1 - s.age / s.life; if (s.k === 'star') { ctx.fillStyle = 'rgba(255,230,160,' + a + ')'; ctx.beginPath(); ctx.arc(s.x, s.y, 3 * a + 1, 0, TAU); ctx.fill(); } else el(s.x, s.y, 2 * a + 0.5, 2 * a + 0.5, 'rgba(255,140,170,' + a + ')'); }
+    this.drawBars();
+    if (this.laser.on) this.drawLaser();
+    this.drawAnne();
+    if (this.phase === 'intro') {
+      captionCard(CONFIG.sonho.instrucao, prog(t, 0.3, 0.7));
+      const k = (t * 0.9) % 1; ctx.strokeStyle = 'rgba(255,200,220,' + (1 - k) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.x, g.y, 20 + k * 40, 0, TAU); ctx.stroke();
+    }
+    if (this.phase === 'won') winBanner(CONFIG.sonho.venceu, prog(this.endT, 0.1, 0.5), t);
+    drawJoy(0);
+  },
+  drawBars() {
+    const x = L.sl + 78, w = L.w - L.sl - L.sr - 96, y = L.st + 64;
+    const bar = (yy, v, label, c0, c1) => {
+      font(13, 800); ctx.fillStyle = '#fbe8f0'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(label, x - 8, yy + 6);
+      fr(x, yy, w, 12, 6, 'rgba(255,255,255,.14)', 'rgba(255,255,255,.35)', 1);
+      if (v > 0.01) { const gr = ctx.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, c0); gr.addColorStop(1, c1); fr(x, yy, Math.max(12, w * v), 12, 6, gr); }
+    };
+    screen();
+    bar(y, clamp(this.mean / DREAM.lose, 0, 1), CONFIG.sonho.rugas, '#9a86a8', '#6f5a7e');
+    bar(y + 22, this.P, CONFIG.sonho.laser, '#f37bb6', '#e8bf74');
+  },
+  drawLaser() {
+    const { fx, fy, off } = this.laser, tx = fx, ty = fy - off, t = this.t;
+    if (off > 0) {
+      ctx.strokeStyle = '#6b6f78'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(fx, fy + 20); ctx.bezierCurveTo(fx + 30, fy + 80, fx - 30, L.h - 40, fx + 10, L.h + 20); ctx.stroke();
+      ctx.lineWidth = 18; ctx.strokeStyle = OL; ctx.beginPath(); ctx.moveTo(fx, fy + 22); ctx.lineTo(tx, ty + 14); ctx.stroke();
+      ctx.lineWidth = 15; ctx.strokeStyle = '#eef1f4'; ctx.stroke();
+      ctx.lineWidth = 15; ctx.strokeStyle = '#c2245e'; ctx.beginPath(); ctx.moveTo(tx, ty + 30); ctx.lineTo(tx, ty + 24); ctx.stroke();
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.moveTo(fx - 4, fy + 14); ctx.lineTo(tx - 4, ty + 34); ctx.stroke();
+      fr(tx - 5, ty + 6, 10, 9, 3, '#9aa0aa', OL, 1.5);
+    }
+    const r = 14 + Math.sin(t * 40) * 2, gl = ctx.createRadialGradient(tx, ty, 1, tx, ty, r * 2.2);
+    gl.addColorStop(0, 'rgba(255,255,255,1)'); gl.addColorStop(0.25, 'rgba(255,90,140,.95)'); gl.addColorStop(1, 'rgba(255,60,120,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(tx, ty, r * 2.2, 0, TAU); ctx.fill();
+  },
+  drawAnne() {
+    const a = this.anne, k = this.pt - a.t0, vis = this.phase === 'play' ? prog(k, 0, 0.25) * (1 - prog(k, 2.3, 2.55)) : (this.phase === 'won' || this.phase === 'lost') ? prog(this.endT, 0.3, 0.6) : 0;
+    if (vis <= 0) return;
+    const S = Math.min(L.w * 0.2, L.h * 0.13) / 8.3, side = this.phase === 'lost' ? 1 : a.side;
+    const ax = side > 0 ? L.w - L.sr - 9 * S : L.sl + 9 * S, ay = L.h - L.sb - 8 * S + (1 - E.out(vis)) * 26 * S;
+    const ex = this.phase === 'won' ? 'happy' : this.phase === 'lost' ? 'smile' : 'neurotic';
+    ctx.save(); ctx.globalAlpha = clamp(vis * 1.5, 0, 1);
+    drawAnne(ax, ay, S, { expr: ex, talk: this.phase === 'play' && k < 1.6, t: this.t, hand: this.phase === 'play' ? 'finger' : 'cheek' });
+    ctx.restore();
+    bubble(clamp(ax - side * 30, 60, L.w - 60), ay - 11 * S, a.line, vis, { side: -side * 40 });
+  },
+};
+
+/* ============================ cena: segundo presente ============================ */
+const Gift2Scene = {
+  enter() {
+    this.t = 0; this.flags = {}; this.bgKey = ''; this.still = null; Juice.clear(); Juice.rain(40); Sfx.fanfare(); Juice.vibrate([30, 30, 60]);
+    this.pc = { pc: null };
+  },
+  exit() { },
+  pausable() { return false; },
+  tap() { if (this.t < 3.6) this.t = 3.6; },
+  action(a) { if (a === 'again') Game.go('race', {}); },
+  once(n, t, fn) { if (this.t >= t && !this.flags[n]) { this.flags[n] = 1; fn(); } },
+  update(dt) {
+    this.t += dt;
+    this.once('v1', 0.9, () => { Store.set({ presente2: true }); Sfx.stamp(); Sfx.ding(); Juice.shake(9); Juice.rain(55); Juice.vibrate(50); });
+    this.once('v2', 1.6, () => { Sfx.stamp(); Sfx.ding(); Juice.shake(9); Juice.rain(55); Juice.vibrate(50); });
+    this.once('again', 3.6, () => { UI.show(UI.again, true); UI.again.textContent = CONFIG.revelacao.jogarNovamente; });
+  },
+  render() {
+    if (this.t > 4 && this.still && this.stillKey === L.w + 'x' + L.h + L.dpr) { screen(); ctx.drawImage(this.still, 0, 0, L.w, L.h); return; }
+    if (this.t > 4) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const real = ctx; swapCtx(c.getContext('2d')); this.renderLive(); swapCtx(real); this.still = c; this.stillKey = L.w + 'x' + L.h + L.dpr; screen(); ctx.drawImage(c, 0, 0, L.w, L.h); return; }
+    this.renderLive();
+  },
+  renderLive() {
+    const t = this.t, w = L.w, h = L.h, P2 = CONFIG.presente2;
+    const cw = Math.min(w - L.sl - L.sr - 40, 420), top = L.st + 62, bottom = h - L.sb - 52;
+    const fp = clamp(w * 0.045, 14.5, 19), fs = clamp(w * 0.052, 16, 22), fsg = clamp(w * 0.058, 18, 25);
+    font(100, 900, SERIF); const lw = Math.max(ctx.measureText(P2.vale1).width, ctx.measureText(P2.vale2).width);
+    const fv = Math.min(cw * 0.94 / lw * 100, h * 0.075, 64), gap = clamp(h * 0.016, 8, 16);
+    const fixed = fp * 2.15 + fv * 2.05 + fs * 1.5 + fsg * 1.4 + gap * 5, artH = clamp(bottom - top - fixed, 150, 380);
+    let y = top + Math.max(0, (bottom - top - fixed - artH) / 2);
+    const pillY = y + fp * 1.07; y += fp * 2.15 + gap; const v1Y = y + fv * 0.82, v2Y = y + fv * 1.85; y += fv * 2.05 + gap;
+    const artY = y; y += artH + gap; const txY = y + fs * 0.75; y += fs * 1.5 + gap; const sgY = y + fsg * 0.7;
+    if (this.bgKey !== w + 'x' + h + L.dpr) {
+      const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const real = ctx; swapCtx(c.getContext('2d')); screen();
+      ctx.fillStyle = '#fbf1e6'; ctx.fillRect(0, 0, w, h);
+      const rg = ctx.createRadialGradient(w / 2, artY + artH / 2, 10, w / 2, artY + artH / 2, Math.max(w, artH) * 0.75); rg.addColorStop(0, 'rgba(201,160,99,.35)'); rg.addColorStop(1, 'rgba(242,179,196,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+      const fx = L.sl + 10, fy = L.st + 10, fw = w - L.sl - L.sr - 20, fh = h - L.st - L.sb - 20;
+      fr(fx, fy, fw, fh, 16, null, '#c9a063', 1.6); fr(fx + 5, fy + 5, fw - 10, fh - 10, 12, null, 'rgba(59,35,48,.35)', 0.8);
+      swapCtx(real); this.bg = c; this.bgKey = w + 'x' + h + L.dpr;
+    }
+    screen(); ctx.drawImage(this.bg, 0, 0, w, h);
+    // arte: Titi e Anne juntinhas
+    const a0 = E.out(prog(t, 0, 0.7)), S = Math.min(cw / 50, artH / 44), hy = artY + 12.5 * S;
+    rays(w / 2, artY + artH * 0.45, Math.min(w, artH) * 0.7, 0.35 * a0, t, 'rgba(255,226,160,.7)');
+    ctx.save(); ctx.globalAlpha = a0;
+    drawAnne(w / 2 + 7.4 * S, hy - 0.4 * S + (1 - a0) * 20, S, { expr: 'smile', t, hand: 'cheek' });
+    drawTitiPortrait(w / 2 - 7.8 * S, hy + 0.4 * S + (1 - a0) * 20, S, Object.assign(this.pc, { depths: null, aging: 0, expr: 'happy', band: false, t, glow: 0.4 }));
+    ctx.restore();
+    // faixa inferior da arte some no fundo
+    const fb = hy + 31.5 * S, fade = ctx.createLinearGradient(0, fb - 9 * S, 0, fb); fade.addColorStop(0, 'rgba(251,241,230,0)'); fade.addColorStop(1, 'rgba(251,241,230,1)');
+    ctx.fillStyle = fade; ctx.fillRect(L.sl + 16, fb - 9 * S, w - L.sl - L.sr - 32, 9 * S + 2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const a1 = prog(t, 0.4, 0.9);
+    if (a1 > 0) { ctx.save(); ctx.globalAlpha = a1; font(fp, 500, SERIF, true); const tw = ctx.measureText(P2.topo).width + fp * 2; fr(w / 2 - tw / 2, pillY - fp * 1.05, tw, fp * 2.1, fp * 1.05, '#f9dde5', 'rgba(194,36,94,.45)', 1.2); ctx.fillStyle = '#3b2330'; ctx.fillText(P2.topo, w / 2, pillY + 0.5); ctx.restore(); }
+    for (const [txt, yy, t0] of [[P2.vale1, v1Y, 0.9], [P2.vale2, v2Y, 1.6]]) {
+      const a = prog(t, t0, t0 + 0.4); if (a <= 0) continue;
+      ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6); const sc = 1 + (1 - E.out(a)) * 0.4; ctx.translate(w / 2, yy - fv * 0.35); ctx.scale(sc, sc);
+      fancyTitleLines([txt], 0, fv * 0.35, fv); ctx.restore();
+    }
+    const a3 = prog(t, 2.3, 2.9); if (a3 > 0) { ctx.save(); ctx.globalAlpha = a3; font(fs, 700, SERIF); ctx.fillStyle = '#3b2330'; ctx.fillText(P2.texto, w / 2, txY); ctx.restore(); }
+    const a4 = prog(t, 2.9, 3.6); if (a4 > 0) { ctx.save(); ctx.globalAlpha = a4; font(fsg, 500, SERIF, true); ctx.fillStyle = '#5a3546'; ctx.fillText(P2.assinatura, w / 2, sgY); ctx.restore(); }
+  },
+};
 
 /* ============================ início ============================ */
 const has = k => TEST.split(',').includes(k);
@@ -1957,15 +2470,39 @@ function stressMae(n) {
   const r = { corridas: n, maeNaoChegou: fails, passosDentroDeMovel: inside, maiorTempoParada: +worst.toFixed(2), maiorTempoCorrida: +maxT.toFixed(1) };
   console.log(JSON.stringify(r)); window.__stress = r; return r;
 }
+/* simulação do pesadelo (?teste=sonhosim) */
+function simDream(pol, losses) {
+  const D = DreamScene; DreamState.losses = losses; D.enter({}); D.phase = 'play'; D.pt = 0;
+  const g = D.geom(); let lx = g.x, ly = g.y;
+  for (let i = 0; i < 120 * 90; i++) {
+    if (pol !== 'parado') {
+      let bi = -1, bd = 0.05; D.d.forEach((d, j) => { if (d > bd) { bd = d; bi = j; } });
+      if (bi >= 0) { const z = WZ[bi], tx = g.x + z.x * g.S, ty = g.y + (z.y + 29) * g.S, dx = tx - lx, dy = ty - ly, dist = Math.hypot(dx, dy), st = (pol === 'lento' ? 220 : 450) * STEP; if (dist > st) { lx += dx / dist * st; ly += dy / dist * st; } else { lx = tx; ly = ty; } }
+      D.laser = { on: true, id: 1, fx: lx, fy: ly, off: 0 };
+    }
+    D.update(STEP);
+    if (D.phase !== 'play') return { r: D.phase, t: +D.pt.toFixed(1), rugas: +D.mean.toFixed(2) };
+  }
+  return { r: 'nada', t: 90 };
+}
+function simDreams() {
+  const out = [];
+  for (const pol of ['parado', 'lento', 'bom']) for (const l of [0, 1, 2]) out.push(Object.assign({ jogador: pol, derrotasAntes: l }, simDream(pol, l)));
+  DreamState.losses = 0; console.log(JSON.stringify(out)); window.__dream = out; return out;
+}
 function boot() {
-  Game.scenes = { title: TitleScene, intro: IntroScene, race: RaceScene, reveal: RevealScene };
+  Game.scenes = { title: TitleScene, intro: IntroScene, race: RaceScene, reveal: RevealScene, bed: BedScene, dream: DreamScene, gift2: Gift2Scene };
   $('rotTxt').textContent = CONFIG.girar; $('pauseTxt').textContent = CONFIG.pausa.titulo; $('bCont').textContent = CONFIG.pausa.continuar;
   UI.revanche.textContent = CONFIG.derrota.revanche;
   bindGlobal(); layout();
   $('sOn').classList.toggle('hide', Sfx.muted); $('sOff').classList.toggle('hide', !Sfx.muted);
   if (has('sim')) runSims();
   if (has('estresse')) stressMae(60);
+  if (has('sonhosim')) simDreams();
   if (has('revelacao')) Game.go('reveal', { replay: true });
+  else if (has('cama')) Game.go('bed');
+  else if (has('sonho')) Game.go('dream');
+  else if (has('presente2')) Game.go('gift2');
   else if (has('intro')) Game.go('intro');
   else if (has('corrida') || has('rota')) Game.go('race', {});
   else if (has('vitoria') || has('derrota')) {
